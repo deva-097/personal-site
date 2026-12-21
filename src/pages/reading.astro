@@ -3,80 +3,48 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionLabel from '../components/SectionLabel.astro';
 
 const readingData = {
-  fantasy: {
-    id: "fantasy",
-    title: "Fantasy",
-    subtitle: "High fantasy and the books that built the inner shelf.",
+  series: {
+    id: "series",
+    title: "Really long series",
     books: [
-      { title: "Realm of the Elderlings", author: "Robin Hobb", note: "15 books" },
-      { title: "Malazan Book of the Fallen", author: "Steven Erikson", note: "10 books" },
-      { title: "The Wheel of Time", author: "Robert Jordan", note: "14 books" },
-      { title: "A Song of Ice and Fire", author: "George R.R. Martin" },
-      { title: "The Stormlight Archive", author: "Brandon Sanderson" },
-      { title: "The First Law Trilogy", author: "Joe Abercrombie" },
-      { title: "Gentleman Bastard", author: "Scott Lynch" },
-      { title: "The Broken Earth", author: "N.K. Jemisin" },
-      { title: "The Inheritance Cycle", author: "Christopher Paolini" },
-      { title: "The Lord of the Rings", author: "J.R.R. Tolkien" },
-      { title: "American Gods", author: "Neil Gaiman" },
-      { title: "Good Omens", author: "Terry Pratchett & Neil Gaiman" },
-      { title: "Chronicles of The Black Company", author: "Glen Cook" },
+      { title: "Realm of the Elderlings", author: "Robin Hobb", note: "Nine of the fifteen books are Fitz and the Fool. She earned every tear." },
+      { title: "Malazan Book of the Fallen", author: "Steven Erikson", note: "Took two attempts. I put the book down after Coltaine and just sat there." },
+      { title: "The Wheel of Time", author: "Robert Jordan" },
+      { title: "Remembrance of Earth's Past (The 3 Body Problem)", author: "Liu Cixin", note: "One of the most complex series I've read. Read it twice.", link: "/writing/rereading-liu-cixin-remembrance-of-earths-past" },
+      { title: "Harry Potter", author: "J.K. Rowling", note: "Pammi uncle at my door at 6am on release day." },
+      { title: "Foundation Series", author: "Isaac Asimov" },
     ]
   },
   scifi: {
     id: "scifi",
-    title: "Science Fiction",
-    subtitle: "Old futures and new ones.",
+    title: "Sci-fi I came to late",
     books: [
-      { title: "Foundation Series", author: "Isaac Asimov" },
-      { title: "Hyperion Cantos", author: "Dan Simmons" },
-      { title: "Remembrance of Earth's Past (The 3 Body Problem)", author: "Liu Cixin" },
-      { title: "The Murderbot Diaries", author: "Martha Wells" },
-      { title: "Project Hail Mary", author: "Andy Weir" },
-      { title: "Ender's Game", author: "Orson Scott Card" },
-      { title: "The Hitchhiker's Guide to the Galaxy", author: "Douglas Adams" },
       { title: "The Moon is a Harsh Mistress", author: "Robert A Heinlein", link: "/writing/reading-heinlein-ai" },
-      { title: "1984", author: "George Orwell" },
-      { title: "Brave New World", author: "Aldous Huxley" },
       { title: "Fahrenheit 451", author: "Ray Bradbury" },
-      { title: "I, Robot", author: "Isaac Asimov" },
+      { title: "Children of Time", author: "Adrian Tchaikovsky" },
+      { title: "The Hitchhiker's Guide to the Galaxy", author: "Douglas Adams" },
     ]
   },
-  nonfiction: {
-    id: "nonfiction",
-    title: "Non-Fiction",
-    subtitle: "History, work, attention, sleep, money.",
+  think: {
+    id: "think",
+    title: "Books that changed how I think",
     books: [
-      { title: "Working Backwards", author: "Colin Bryar" },
-      { title: "Who: The A Method for Hiring", author: "Geoff Smart" },
-      { title: "The Quarter-Life Breakthrough", author: "Adam Smiley Poswolsky" },
-      { title: "Atomic Habits", author: "James Clear" },
-      { title: "Deep Work", author: "Cal Newport" },
-      { title: "The Psychology of Money", author: "Morgan Housel" },
-      { title: "The Subtle Art of Not Giving a F*ck", author: "Mark Manson" },
+      { title: "Man's Search for Meaning", author: "Viktor Frankl", note: "Finally read the source, after years of reading Manson." },
+      { title: "The Quarter-Life Breakthrough", author: "Adam Smiley Poswolsky", note: "Read this during a particularly lost phase. It helped." },
       { title: "Wanting: Mimetic Desire", author: "Luke Burgis" },
-      { title: "A Short History of Nearly Everything", author: "Bill Bryson" },
-      { title: "Why We Sleep", author: "Matthew Walker" },
-      { title: "India After Gandhi", author: "Ramachandra Guha" },
-      { title: "The Discovery of India", author: "Jawaharlal Nehru" },
-      { title: "Building a Second Brain", author: "Tiago Forte", link: "/book-notes/building-a-second-brain" },
+      { title: "The Psychology of Money", author: "Morgan Housel" },
+      { title: "The Paradox of Choice", author: "Barry Schwartz" },
     ]
   },
-  ya: {
-    id: "ya",
-    title: "Other Favorites",
-    subtitle: "Everything else that stayed.",
+  stayed: {
+    id: "stayed",
+    title: "Stayed with me",
     books: [
-      { title: "Harry Potter", author: "J.K. Rowling" },
-      { title: "Matilda", author: "Roald Dahl" },
-      { title: "Charlie and the Chocolate Factory", author: "Roald Dahl" },
-      { title: "The Godfather", author: "Mario Puzo" },
-      { title: "The Complete Sherlock Holmes", author: "Arthur Conan Doyle" },
-      { title: "Shantaram", author: "Gregory David Roberts" },
-      { title: "The Book Thief", author: "Markus Zusak" },
-      { title: "Life of Pi", author: "Yann Martel" },
-      { title: "Perfume: The Story of a Murderer", author: "Patrick Süskind" },
       { title: "A Man Called Ove", author: "Fredrik Backman", link: "/book-notes/a-man-called-ove" },
+      { title: "A Fine Balance", author: "Rohinton Mistry" },
+      { title: "The Remains of the Day", author: "Kazuo Ishiguro" },
+      { title: "Ghachar Ghochar", author: "Vivek Shanbhag" },
+      { title: "The Adventures of Tom Sawyer", author: "Mark Twain", note: "The first book I remember picking out myself." },
     ]
   }
 };
@@ -87,9 +55,7 @@ const readingData = {
     <p class="section-label">Reading</p>
     <h1>The long shelf, slowly built.</h1>
     <p class="header-intro">
-      Reading has been a life-long companion. Introduced by my mom, encouraged by a couple of lovely people early on in life.
-      Below is a collection of books I've loved best. Occasionally I'll post short write-ups and link them back.
-      Full list on <a href="https://www.goodreads.com/devashish_097" target="_blank" rel="noopener noreferrer" class="ink-link">Goodreads</a>.
+      Reading has been a life-long companion. My mom got me started with books from her school library, and <a href="/writing/reading-as-inheritance" class="ink-link">Pammi uncle</a> kept it going. I used to list everything I'd loved here. I've cut it down to twenty. I keep coming back to (really) long fantasy and sci-fi, so that's most of the list.
     </p>
   </div>
 

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Now | Devashish" description="What I'm up to these days">
+  <div class="page-header">
+    <p class="section-label">Now</p>
+    <h1>What I'm up to these days.</h1>
+    <p class="dateline">Last updated December 2026</p>
+  </div>
+
+  <div class="now-body">
+    <p>
+      Most of my working hours go to two things. The first is <a href="https://avyaktalabs.in" target="_blank" rel="noopener" class="ink-link">Avyakta Labs</a>, which a co-founder and I started this year. We are building a secure radio link for drones, made in India. The second is consulting, which pays the bills for now.
+    </p>
+    <p>
+      Avyakta means I am learning radio from the ground up: how a signal gets from one antenna to another, and everything that can go wrong on the way. It is bloody hard. The economics I tried after <a href="/writing/lessons-from-math-ing-at-33" class="ink-link">Math</a> faded within weeks, but this has stuck, I think because there is a real reason to learn it.
+    </p>
+    <p>
+      I don't feel like I'm reading much at the moment. Storyworthy and Meditations are both open, a few pages at a time, and Getting Things Done is on my phone. I just finished The Paradox of Choice. Next is Ha-Joon Chang's Economics: The User's Guide (economics did not stick as a course, so I will try it as a book).
+    </p>
+    <p>
+      I haven't published anything here since June. I'm writing again, slowly.
+    </p>
+    <p>
+      Fountain pens are still what I do with my hands. I bought more of them than I planned to this year, so 2027 is a no-buy year, with one exception I've allowed myself. I'm using them to work on my handwriting, and I'm trying to learn to draw.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-header { margin-bottom: 2.5rem; }
+
+  h1 {
+    font-size: 2.25rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .now-body { max-width: 38rem; }
+  .now-body p { margin-bottom: 1.25rem; }
+
+  @media (max-width: 500px) {
+    h1 { font-size: 1.75rem; }
+  }
+</style>

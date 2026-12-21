@@ -18,52 +18,17 @@ const sortedPosts = posts
     <p class="tagline">A reader-writer, father, collector of crafted things &mdash; <span class="tagline-accent">keeping a notebook in public.</span></p>
     <p class="greeting">Hello, I'm <strong>Devashish</strong>.</p>
     <p>
-      This "public notebook" helps me keep my many interests straight, and connect the dots as I discover who I am. 
-      <br />
-      <br />
-      I am on a quest to find more meaning in life, and will <a href="/writing">write</a> about my many experiments as I strive to find it.
-      Over the years I've saved a bunch of good writing that resonated with me, which I will
-      keep <a href="/commonplace">publishing here</a> - these continue to shape my world view.
+      This is my public notebook. I keep it to hold my many interests in one place, and to see what connects them.
     </p>
     <p>
-      
-      I like <a href="/reading">reading</a> - I love (really) long fantasy and sci-fi series as I love to get lost in their worlds.
-      <br />
-      I like collecting what I call <a href="/interests">"functional luxury" tools</a> - these are things I love to use and maintain - and the journey of researching -> buying -> use and maintain is a key area of joy for me.
-      <br />
-      I like traveling - and exploring all the new food along the way.
-      
+      I <a href="/writing">write</a> essays here, mostly about books, learning things late, and trying to live a little more deliberately. I also keep a <a href="/commonplace">commonplace</a> of other people's writing that has stayed with me. I <a href="/reading">read</a> (really) long fantasy and sci-fi series, and I collect what I call <a href="/interests">"functional luxury"</a>: pens, knives and watches made to be used and looked after.
     </p>
     <p>
-      This may feel unconnected at first — but this is my way of discovering myself. I hope you find something meaningful that resonates with you too.
+      These days I'm building a drone-radio company and learning to draw. More on the <a href="/now">now</a> page.
     </p>
     <p>
-
+      It may all feel unconnected at first. I think that's alright, for now.
     </p>
-  </section>
-
-  <section class="explore">
-    <p class="section-label">The notebook</p>
-    <div class="explore-rule"></div>
-
-    <div class="explore-list">
-      <div class="explore-item level-1">
-        <h2 class="item-title"><a href="/writing">Meaning, attention, ambition</a></h2>
-        <p class="item-desc">Essays on books, living a better life and discovering more meaning. <a href="/writing">writing &rarr;</a></p>
-      </div>
-      <div class="explore-item level-2">
-        <h2 class="item-title"><a href="/commonplace">Borrowed lines</a></h2>
-        <p class="item-desc">Things I've saved, written by others. A source of answers to a lot of life-questions. <a href="/commonplace">commonplace &rarr;</a></p>
-      </div>
-      <div class="explore-item level-1">
-        <h2 class="item-title"><a href="/reading">Books &amp; worlds</a></h2>
-        <p class="item-desc">High fantasy, science fiction, and other good reads that live inside me. <a href="/reading">reading &rarr;</a></p>
-      </div>
-      <div class="explore-item level-2">
-        <h2 class="item-title"><a href="/interests">Objects &amp; functional luxury</a></h2>
-        <p class="item-desc">Pens, knives, watches, wallets. Small well-made tools, kept and used. <a href="/interests">collections &rarr;</a></p>
-      </div>
-    </div>
   </section>
 
   <section class="recent">
@@ -89,6 +54,8 @@ const sortedPosts = posts
     )}
     <p class="see-all"><a href="/writing" class="ink-link">All essays &rarr;</a></p>
   </section>
+
+  <p class="also-here">Also on this site: <a href="/games">gaming</a> and <a href="/experiments">experiments</a>.</p>
 </BaseLayout>
 
 <style>
@@ -122,7 +89,7 @@ const sortedPosts = posts
   .hero-image {
     float: right;
     width: 310px;
-    margin: 10rem 0 1rem 2rem;
+    margin: 0.5rem 0 1rem 2rem;
   }
 
   .hero-image img {
@@ -133,56 +100,6 @@ const sortedPosts = posts
   @media (max-width: 480px) {
     .hero-image { float: none; width: 100%; margin: 0 0 1.5rem 0; }
     .tagline { font-size: 1.6rem; }
-  }
-
-  /* Recurring Threads */
-  .explore-rule {
-    width: 3.5rem;
-    height: 1px;
-    background: var(--color-border);
-    margin-bottom: 2.5rem;
-  }
-
-  .explore-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .explore-item { max-width: 36rem; }
-
-  /* Alternating indentation */
-  .level-1 { margin-left: 0; }
-  .level-2 { margin-left: 3rem; }
-
-  .item-title {
-    font-size: 1.6rem;
-    margin-bottom: 0.35rem;
-    margin-top: 0;
-    line-height: 1.2;
-  }
-
-  /* Level-2 items slightly smaller */
-  .level-2 .item-title { font-size: 1.5rem; }
-
-  .item-title a {
-    color: var(--color-text);
-    text-decoration: none;
-  }
-  .item-title a:hover { color: var(--color-accent); }
-
-  .item-desc {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    margin: 0;
-    line-height: 1.5;
-  }
-  .item-desc a { color: var(--color-accent); font-size: 0.85rem; }
-
-  @media (max-width: 480px) {
-    .level-2 { margin-left: 1.25rem; }
-    .item-title { font-size: 1.35rem; }
-    .level-2 .item-title { font-size: 1.15rem; }
   }
 
   /* Post list */
@@ -214,6 +131,11 @@ const sortedPosts = posts
     white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 0.05em;
+  }
+
+  .also-here {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
   }
 
   .see-all {

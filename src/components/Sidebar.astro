@@ -3,6 +3,12 @@ const pathname = Astro.url.pathname;
 
 const GROUPS = [
   {
+    label: "",
+    items: [
+      { href: "/now", label: "Now", match: (p: string) => p.startsWith("/now") },
+    ],
+  },
+  {
     label: "Words",
     items: [
       { href: "/writing",     label: "Writing",       match: (p: string) => p.startsWith("/writing") },
@@ -14,14 +20,7 @@ const GROUPS = [
     items: [
       { href: "/reading",   label: "Reading",        match: (p: string) => p.startsWith("/reading") },
       { href: "/interests", label: "Collections",    match: (p: string) => p.startsWith("/interests") },
-      { href: "/games",     label: "Gaming",         match: (p: string) => p.startsWith("/games") },
       { href: "/finds",     label: "Internet Finds", match: (p: string) => p.startsWith("/finds") },
-    ],
-  },
-  {
-    label: "Workshop",
-    items: [
-      { href: "/experiments", label: "Experiments", match: (p: string) => p.startsWith("/experiments") },
     ],
   },
 ];
@@ -44,7 +43,7 @@ const today = new Date()
     <nav class="nav-groups">
       {GROUPS.map((group) => (
         <div>
-          <p class="smallcaps group-label">{group.label}</p>
+          {group.label && <p class="smallcaps group-label">{group.label}</p>}
           <ul class="nav-list">
             {group.items.map((item) => {
               const active = item.match(pathname);
@@ -150,7 +149,7 @@ const today = new Date()
       <nav class="nav-groups">
         {GROUPS.map((group) => (
           <div>
-            <p class="smallcaps group-label">{group.label}</p>
+            {group.label && <p class="smallcaps group-label">{group.label}</p>}
             <ul class="nav-list">
               {group.items.map((item) => {
                 const active = item.match(pathname);
