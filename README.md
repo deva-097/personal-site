@@ -24,7 +24,6 @@ The dev server runs at `http://localhost:4321`
 
 ```
 ├── public/              # Static assets (favicon, images)
-├── raw_notes/           # Personal notes and drafts (gitignored)
 ├── src/
 │   ├── content/
 │   │   ├── writing/       # Blog posts as Markdown files
@@ -36,7 +35,8 @@ The dev server runs at `http://localhost:4321`
 │       ├── reading.astro        # Books page (filterable by genre)
 │       ├── interests.astro      # Collections page (filterable sections)
 │       ├── games.astro          # Games page (filterable by category)
-│       ├── experiments.astro    # Projects/experiments page
+│       ├── now.astro            # Now page (what I'm up to, plus open questions)
+│       ├── finds.astro          # Internet Finds page
 │       ├── rss.xml.js           # RSS feed
 │       ├── writing/
 │       │   ├── index.astro      # Writing list
@@ -207,6 +207,14 @@ This site is deployed on **Vercel** and automatically deploys on every push to t
 - **URL:** https://personal.devashishbansal.com
 - **Auto-deploy:** Enabled (pushes to `main` trigger automatic rebuilds)
 
+### Where everything lives
+
+- **Code:** GitHub, `deva-097/personal-site`. A push to `main` makes Vercel rebuild the site.
+- **Hosting:** Vercel, project `personal-site` under `devashish-bansals-projects` (dashboard: https://vercel.com/devashish-bansals-projects/personal-site). Its fallback address is https://devashish-bansal.vercel.app.
+- **Domain:** `personal.devashishbansal.com`, set under Settings → Domains in the Vercel project. `devashishbansal.com` redirects to it. The DNS records sit with the registrar where the domain was bought.
+- **Weekly rebuild:** `.github/workflows/weekly-publish.yml` calls a Vercel deploy hook stored as the GitHub secret `VERCEL_DEPLOY_HOOK`.
+- **Design:** ported from a Lovable mockup in April 2026. The handoff files are in `lovable-handoff/` (local only, gitignored).
+
 ### Making Updates
 
 **Quick Deploy (Recommended):**
@@ -274,14 +282,9 @@ To update these links, edit the sidebar and mobile nav sections in `src/layouts/
 
 ## Development Notes
 
-### Raw Notes Folder
+### Raw notes
 
-The `raw_notes/` folder contains personal notes and source material used to build the site content:
-- Book lists from Goodreads exports
-- Hobbies and collection notes
-- Other reference materials
-
-This folder is gitignored and won't be committed to version control.
+The old `raw_notes/` folder (Goodreads exports, hobby lists) was deleted on 2026-10-30; the site content it fed is already in `src/`. Source material now lives in `content_stack/personal-writing/source/` in the parent repo.
 
 ### Filtering Feature
 
