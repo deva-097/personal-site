@@ -1,53 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionLabel from '../components/SectionLabel.astro';
 
-const readingData = {
-  series: {
-    id: "series",
-    title: "Really long series",
-    books: [
-      { title: "Realm of the Elderlings", author: "Robin Hobb", note: "Nine of the fifteen books are Fitz and the Fool. She earned every tear." },
-      { title: "Malazan Book of the Fallen", author: "Steven Erikson", note: "Took two attempts. I put the book down after Coltaine and just sat there." },
-      { title: "The Wheel of Time", author: "Robert Jordan" },
-      { title: "Remembrance of Earth's Past (The 3 Body Problem)", author: "Liu Cixin", note: "One of the most complex series I've read. Read it twice.", link: "/writing/rereading-liu-cixin-remembrance-of-earths-past" },
-      { title: "Harry Potter", author: "J.K. Rowling", note: "Pammi uncle at my door at 6am on release day." },
-      { title: "Foundation Series", author: "Isaac Asimov" },
-    ]
-  },
-  scifi: {
-    id: "scifi",
-    title: "Sci-fi I came to late",
-    books: [
-      { title: "The Moon is a Harsh Mistress", author: "Robert A Heinlein", link: "/writing/reading-heinlein-ai" },
-      { title: "Fahrenheit 451", author: "Ray Bradbury" },
-      { title: "Children of Time", author: "Adrian Tchaikovsky" },
-      { title: "The Hitchhiker's Guide to the Galaxy", author: "Douglas Adams" },
-    ]
-  },
-  think: {
-    id: "think",
-    title: "Books that changed how I think",
-    books: [
-      { title: "Man's Search for Meaning", author: "Viktor Frankl", note: "Finally read the source, after years of reading Manson." },
-      { title: "The Quarter-Life Breakthrough", author: "Adam Smiley Poswolsky", note: "Read this during a particularly lost phase. It helped." },
-      { title: "Wanting: Mimetic Desire", author: "Luke Burgis" },
-      { title: "The Psychology of Money", author: "Morgan Housel" },
-      { title: "The Paradox of Choice", author: "Barry Schwartz" },
-    ]
-  },
-  stayed: {
-    id: "stayed",
-    title: "Stayed with me",
-    books: [
-      { title: "A Man Called Ove", author: "Fredrik Backman", link: "/book-notes/a-man-called-ove" },
-      { title: "A Fine Balance", author: "Rohinton Mistry" },
-      { title: "The Remains of the Day", author: "Kazuo Ishiguro" },
-      { title: "Ghachar Ghochar", author: "Vivek Shanbhag" },
-      { title: "The Adventures of Tom Sawyer", author: "Mark Twain", note: "The first book I remember picking out myself." },
-    ]
-  }
-};
+const books = [
+  { title: "Malazan Book of the Fallen", author: "Steven Erikson", note: "Took two attempts. I put the book down after Coltaine and just sat there." },
+  { title: "Remembrance of Earth's Past (The 3 Body Problem)", author: "Liu Cixin", note: "One of the most complex series I've read. Read it twice.", link: "/writing/rereading-liu-cixin-remembrance-of-earths-past" },
+  { title: "One Piece", author: "Eiichiro Oda" },
+  { title: "The Culture", author: "Iain M. Banks" },
+  { title: "Hyperion Cantos", author: "Dan Simmons" },
+  { title: "Children of Time", author: "Adrian Tchaikovsky" },
+  { title: "The Moon is a Harsh Mistress", author: "Robert A Heinlein", link: "/writing/reading-heinlein-ai" },
+  { title: "The Murderbot Diaries", author: "Martha Wells" },
+  { title: "American Gods", author: "Neil Gaiman" },
+  { title: "Harry Potter", author: "J.K. Rowling", note: "Pammi uncle at my door at 6am on release day." },
+  { title: "Realm of the Elderlings", author: "Robin Hobb", note: "Nine of the fifteen books are Fitz and the Fool. She earned every tear." },
+  { title: "A Man Called Ove", author: "Fredrik Backman", link: "/book-notes/a-man-called-ove" },
+];
 ---
 
 <BaseLayout title="Reading | Devashish" description="Books I've read and recommendations">
@@ -55,35 +22,24 @@ const readingData = {
     <p class="section-label">Reading</p>
     <h1>The long shelf, slowly built.</h1>
     <p class="header-intro">
-      Reading has been a life-long companion. My mom got me started with books from her school library, and <a href="/writing/reading-as-inheritance" class="ink-link">Pammi uncle</a> kept it going. I used to list everything I'd loved here. I've cut it down to twenty. I keep coming back to (really) long fantasy and sci-fi, so that's most of the list.
+      Reading has been a life-long companion. My mom got me started with books from her school library, and <a href="/writing/reading-as-inheritance" class="ink-link">Pammi uncle</a> kept it going. I used to list everything I'd loved here. I've cut it down to twelve. I keep coming back to (really) long fantasy and sci-fi, so that's most of the list.
     </p>
   </div>
 
-  <nav class="genre-nav">
-    {Object.values(readingData).map((cat) => (
-      <a href={`#${cat.id}`} class="pill">{cat.title}</a>
+  <ul class="book-list">
+    {books.map((book) => (
+      <li class="book-row">
+        <p class="book-title">
+          {book.link
+            ? <a href={book.link}>{book.title}</a>
+            : book.title
+          }
+          {book.note && <span class="book-note"> ({book.note})</span>}
+        </p>
+        <p class="book-author">{book.author}</p>
+      </li>
     ))}
-  </nav>
-
-  {Object.values(readingData).map((cat) => (
-    <section class="category" id={cat.id}>
-      <SectionLabel label={cat.title} subtitle={cat.subtitle} />
-      <ul class="book-list">
-        {cat.books.map((book) => (
-          <li class="book-row">
-            <p class="book-title">
-              {book.link
-                ? <a href={book.link}>{book.title}</a>
-                : book.title
-              }
-              {book.note && <span class="book-note"> ({book.note})</span>}
-            </p>
-            <p class="book-author">{book.author}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+  </ul>
 </BaseLayout>
 
 <style>
@@ -173,36 +129,3 @@ const readingData = {
   }
 </style>
 
-<script>
-  function filterGenres() {
-    const hash = window.location.hash.slice(1);
-    const categories = document.querySelectorAll('.category');
-    const navLinks = document.querySelectorAll('.genre-nav a');
-
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href')?.slice(1) === hash);
-    });
-
-    if (hash) {
-      categories.forEach(cat => {
-        cat.classList.toggle('hidden', cat.id !== hash);
-      });
-    } else {
-      categories.forEach(cat => cat.classList.add('hidden'));
-      navLinks.forEach(link => link.classList.remove('active'));
-    }
-  }
-
-  document.querySelectorAll('.genre-nav a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      if (link.getAttribute('href')?.slice(1) === window.location.hash.slice(1)) {
-        e.preventDefault();
-        history.replaceState(null, '', window.location.pathname);
-        filterGenres();
-      }
-    });
-  });
-
-  filterGenres();
-  window.addEventListener('hashchange', filterGenres);
-</script>
